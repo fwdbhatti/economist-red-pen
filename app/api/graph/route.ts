@@ -12,10 +12,10 @@ interface GraphRequestBody {
 }
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "OPENAI_API_KEY is not configured." },
+      { error: "ANTHROPIC_API_KEY is not configured." },
       { status: 500 },
     );
   }

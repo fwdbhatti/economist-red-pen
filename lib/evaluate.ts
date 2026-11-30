@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
-import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
+import { callJson, MODEL } from "./claude";
 import type {
   InfoBlock,
   Mistake,
@@ -11,7 +12,6 @@ import type {
 } from "./types";
 import { tokenizeDraft } from "./tokenize";
 
-const MODEL = process.env.OPENAI_MODEL ?? "gpt-5.4";
 const PROMPTS_DIR = path.join(process.cwd(), "prompts");
 
 const MISTAKE_SCHEMA = {
@@ -82,38 +82,18 @@ function renderPrompt(
 }
 
 async function runCall(
-  client: OpenAI,
+  client: Anthropic,
   category: MistakeCategory,
   prompt: string,
   blockIds: Set<string>,
 ): Promise<Mistake[]> {
-  const res = await client.responses.create({
-    model: MODEL,
-    input: prompt,
-    text: {
-      format: {
-        type: "json_schema",
-        name: `${category}_mistakes`,
-        schema: MISTAKE_SCHEMA,
-        strict: true,
-      },
-    },
-  });
-
-  const raw = res.output_text;
-  if (!raw) return [];
-  let parsed: {
+  const parsed = await callJson<{
     mistakes: Array<{
       info_block_id: string;
       severity?: string;
       flaw: string;
     }>;
-  };
-  try {
-    parsed = JSON.parse(raw);
-  } catch {
-    return [];
-  }
+  }>(client, prompt, MISTAKE_SCHEMA, "medium");
 
   const ALLOWED: ReadonlySet<MistakeSeverity> = new Set([
     "error",
@@ -145,7 +125,7 @@ export async function evaluateDraft(params: {
   paragraphs: ParagraphRef[];
   mistakes: Mistake[];
 }> {
-  const client = new OpenAI({ apiKey: params.apiKey });
+  const client = new Anthropic({ apiKey: params.apiKey });
 
   const { blocks, paragraphs } = tokenizeDraft(params.draft);
   const blockIds = new Set(blocks.map((b) => b.id));

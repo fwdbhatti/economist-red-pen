@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { MODEL } from "@/lib/claude";
 import { evaluateDraft } from "@/lib/evaluate";
 import { parseFileToText } from "@/lib/parseFile";
 import type { EvaluateResponse, VoiceRule } from "@/lib/types";
@@ -7,10 +8,10 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 export async function POST(req: NextRequest) {
-  const apiKey = process.env.OPENAI_API_KEY;
+  const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) {
     return NextResponse.json(
-      { error: "OPENAI_API_KEY is not configured." },
+      { error: "ANTHROPIC_API_KEY is not configured." },
       { status: 500 },
     );
   }
@@ -147,16 +148,18 @@ function buildErrorPayload(err: unknown): ErrorPayload {
 
   const lower = message.toLowerCase();
   let hint: string | undefined;
-  if (lower.includes("model") && (lower.includes("not found") || lower.includes("does not exist"))) {
-    hint = `The model "${process.env.OPENAI_MODEL ?? "gpt-5.4"}" is not available on this API key. Set OPENAI_MODEL to a model your key can access (e.g. gpt-4o, gpt-4o-mini) and restart dev.`;
-  } else if (status === 401 || code === "invalid_api_key") {
-    hint = "OPENAI_API_KEY is missing or invalid. Check .env.local and restart dev.";
-  } else if (status === 429 || code === "rate_limit_exceeded") {
-    hint = "Rate-limited by OpenAI. Wait a moment and retry, or upgrade tier.";
-  } else if (status === 403 || code === "insufficient_quota") {
-    hint = "OpenAI account has no quota / billing issue.";
+  if (status === 404) {
+    hint = `The model "${MODEL}" is not available to this API key. Set ANTHROPIC_MODEL to one it can use.`;
+  } else if (status === 401) {
+    hint = "ANTHROPIC_API_KEY is missing or invalid. Update it in .env.local (local) or in Vercel (live site), then restart or redeploy.";
+  } else if (status === 429) {
+    hint = "Rate-limited by Anthropic. Wait a moment and retry.";
+  } else if (lower.includes("credit balance")) {
+    hint = "The Anthropic account is out of credit.";
+  } else if (status === 403) {
+    hint = "This API key doesn't have permission for the request.";
   } else if (lower.includes("connection") || lower.includes("econnrefused") || lower.includes("fetch failed")) {
-    hint = "Network call to OpenAI failed. Check connectivity / proxy / VPN.";
+    hint = "Network call to Anthropic failed. Check connectivity / proxy / VPN.";
   } else if (lower.includes("aborted") || lower.includes("timeout")) {
     hint = "Request timed out. The draft may be too large; try a shorter draft or fewer sources.";
   }
