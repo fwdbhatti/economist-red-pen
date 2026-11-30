@@ -1,25 +1,16 @@
 import Link from "next/link";
 import { Titlepiece } from "@/components/Titlepiece";
 
-const GITHUB = "https://github.com/fwdbhatti/economist-red-pen";
-
 const STEPS = [
   {
     num: "1",
-    title: "The case",
-    body: "Why AI drafts pass a grammar check and still fail an editor, and how the Red Pen audits them.",
-    href: "/slides",
-    cta: "Open the slides",
-  },
-  {
-    num: "2",
     title: "The demo",
     body: "Load a sample manuscript, run the three desks and read the marked-up column.",
     href: "/desk",
     cta: "Try the app",
   },
   {
-    num: "3",
+    num: "2",
     title: "The workings",
     body: "The prompts behind the fact-checker, style editor and red-team critic, in full.",
     href: "/prompts",
@@ -52,12 +43,6 @@ export default function Cover() {
           >
             Try it on a sample draft →
           </Link>
-          <Link
-            href="/slides"
-            className="font-ui text-xs font-semibold small-caps text-ink underline underline-offset-4 hover:text-econ-red"
-          >
-            Start with the slides
-          </Link>
         </div>
       </section>
 
@@ -70,7 +55,7 @@ export default function Cover() {
         >
           A five-minute walkthrough
         </h2>
-        <ol className="mt-5 grid grid-cols-1 gap-px border border-rule bg-rule md:grid-cols-3">
+        <ol className="mt-5 grid grid-cols-1 gap-px border border-rule bg-rule md:grid-cols-2">
           {STEPS.map((s) => (
             <li key={s.num} className="flex flex-col gap-3 bg-paper p-6">
               <span className="font-display text-xl font-bold text-econ-red">
@@ -95,17 +80,8 @@ export default function Cover() {
 
       <footer className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-rule pt-4 font-ui text-xs text-ink-3">
         <span>
-          Independent portfolio project by Fawad Bhatti. Not affiliated with
-          The Economist.
+          Independent portfolio project by Fawad Bhatti.
         </span>
-        <a
-          href={GITHUB}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-auto hover:text-econ-red"
-        >
-          Source on GitHub
-        </a>
       </footer>
     </main>
   );

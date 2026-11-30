@@ -3,7 +3,7 @@ import path from "node:path";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "The Editorial Red Pen — Prompts",
+  title: "Red Pen — Prompts",
   description:
     "The three live system prompts the Red Pen uses: grounding, voice, and argumentation.",
 };
@@ -53,7 +53,7 @@ export default async function PromptsPage() {
     <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-10 px-6 py-10 lg:px-12 lg:py-16">
       <header className="flex flex-col items-start">
         <span className="inline-block bg-econ-red px-4 py-[5px] font-display text-lg font-bold italic text-white">
-          The Editorial Red Pen
+          Red Pen
         </span>
         <div className="mt-3 w-full border-t border-rule pt-2 font-ui text-xs small-caps text-ink-3">
           <time>The prompts · the house instructions given to the three desks</time>
@@ -111,24 +111,10 @@ export default async function PromptsPage() {
 
       <nav className="mt-6 flex items-center gap-6 border-t border-rule pt-6 font-ui text-xs small-caps text-ink-2">
         <a
-          href="/economist/desk"
+          href="/red-pen/desk"
           className="underline underline-offset-4 hover:text-econ-red"
         >
           ← Back to the desk
-        </a>
-        <a
-          href="/economist/slides"
-          className="underline underline-offset-4 hover:text-econ-red"
-        >
-          Presentation deck →
-        </a>
-        <a
-          href="https://github.com/fwdbhatti/economist-red-pen/tree/main/prompts"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-auto underline underline-offset-4 hover:text-econ-red"
-        >
-          Edit on GitHub →
         </a>
       </nav>
     </main>

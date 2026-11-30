@@ -38,7 +38,7 @@ const MISTAKE_SCHEMA = {
 function rulesToPrompt(rules: VoiceRule[]): string {
   const active = rules.filter((r) => r.enabled !== false);
   if (!active.length) {
-    return "No explicit voice rules were supplied. Apply The Economist's standard style guide.";
+    return "No explicit voice rules were supplied. Apply a clear British newspaper house style.";
   }
   return active
     .map((r, i) => {

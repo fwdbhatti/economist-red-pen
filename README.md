@@ -1,4 +1,4 @@
-# The Economist Red Pen
+# Red Pen
 
 A rigorous editor for economic writing, powered by Claude Opus 5.5.
 
@@ -16,12 +16,12 @@ npm install
 npm run dev
 ```
 
-Open <http://localhost:3000/economist>.
+Open <http://localhost:3000/red-pen>.
 
 ## API
 
-`POST /economist/api/evaluate`: multipart form with `draft` (file), optional `sources` (files) and `rules` (JSON).
-`POST /economist/api/graph`: JSON with `draft`, `sources` and `mistakes`.
+`POST /red-pen/api/evaluate`: multipart form with `draft` (file), optional `sources` (files) and `rules` (JSON).
+`POST /red-pen/api/graph`: JSON with `draft`, `sources` and `mistakes`.
 
 ## Model notes
 

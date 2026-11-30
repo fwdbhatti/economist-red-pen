@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import type { VoiceRule, VoiceRuleKind } from "@/lib/types";
 import {
   createRule,
-  ECONOMIST_DEFAULTS,
+  HOUSE_DEFAULTS,
   PILLARS,
 } from "@/lib/voicePresets";
 
@@ -31,7 +31,7 @@ export function RulesEditor({ rules, onChange }: RulesEditorProps) {
     setAdding(false);
   };
 
-  const resetToDefaults = () => onChange(ECONOMIST_DEFAULTS.map((r) => ({ ...r, id: createRule(r.kind).id })));
+  const resetToDefaults = () => onChange(HOUSE_DEFAULTS.map((r) => ({ ...r, id: createRule(r.kind).id })));
 
   const addItem = (id: string, value: string) => {
     const v = value.trim();
@@ -60,7 +60,7 @@ export function RulesEditor({ rules, onChange }: RulesEditorProps) {
         <div className="flex items-baseline gap-3">
           <h3 className="section-label">Voice configuration</h3>
           <span className="font-ui text-xs small-caps text-ink-2">
-            House preset · The Economist · {activeCount}/{rules.length} pillars
+            House style preset · {activeCount}/{rules.length} pillars
             active
           </span>
         </div>
@@ -76,7 +76,7 @@ export function RulesEditor({ rules, onChange }: RulesEditorProps) {
       <div className="mb-5 border-t border-rule" />
 
       <p className="mb-5 max-w-prose font-editorial text-sm italic text-ink-2">
-        Five pillars of Economist editorial voice. Each pillar is a set of
+        Five pillars of the house editorial voice. Each pillar is a set of
         directives the style editor will enforce. Toggle a pillar to turn it
         off for this audit; edit its items to tailor it to your house.
       </p>

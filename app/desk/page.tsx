@@ -19,11 +19,11 @@ import type {
   EvaluateResponse,
   VoiceRule,
 } from "@/lib/types";
-import { ECONOMIST_DEFAULTS } from "@/lib/voicePresets";
+import { HOUSE_DEFAULTS } from "@/lib/voicePresets";
 
 type Phase = "ingest" | "processing" | "results" | "graph" | "error";
 
-const DEFAULT_RULES: VoiceRule[] = ECONOMIST_DEFAULTS;
+const DEFAULT_RULES: VoiceRule[] = HOUSE_DEFAULTS;
 
 export default function Home() {
   const [phase, setPhase] = useState<Phase>("ingest");
@@ -56,7 +56,7 @@ export default function Home() {
     form.append("rules", JSON.stringify(rules));
 
     try {
-      const res = await fetch("/economist/api/evaluate", { method: "POST", body: form });
+      const res = await fetch("/red-pen/api/evaluate", { method: "POST", body: form });
       let data: unknown;
       try {
         data = await res.json();
@@ -250,7 +250,7 @@ export default function Home() {
             title="Codify the voice"
             complete={rules.some((r) => r.enabled)}
           >
-            Five pillars · Economist preset applied
+            Five pillars · House style preset applied
           </StepLabel>
           <RulesEditor rules={rules} onChange={setRules} />
         </section>
