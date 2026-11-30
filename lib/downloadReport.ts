@@ -70,7 +70,7 @@ ${rows}
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Editorial Red Pen — Audit Report</title>
+<title>Red Pen — Audit Report</title>
 <style>
   @import url("https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap");
   :root {
