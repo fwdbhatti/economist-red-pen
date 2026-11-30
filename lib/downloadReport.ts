@@ -192,7 +192,7 @@ ${rows}
 </style>
 </head>
 <body>
-  <span class="flag-brand">The Editorial Red Pen</span>
+  <span class="flag-brand">Red Pen</span>
   <div class="meta">Audit report · generated ${esc(generated)} · model ${esc(result.model)}</div>
 
   <h1>Audit report</h1>
@@ -218,7 +218,7 @@ ${rows}
 
 ${mistakeHtml}
 
-  <footer>The Editorial Red Pen · evaluation only · no content was generated</footer>
+  <footer>Red Pen · evaluation only · no content was generated</footer>
 </body>
 </html>`;
 }

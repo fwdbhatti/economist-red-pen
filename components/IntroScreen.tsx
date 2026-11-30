@@ -95,7 +95,7 @@ export function IntroScreen({ onEnter }: IntroScreenProps) {
       </div>
 
       <footer className="mt-16 border-t border-rule pt-4 text-center font-display text-xs small-caps text-ink-2">
-        The Editorial Red Pen · v0.1 · Evaluation only. No content is generated.
+        Red Pen · v0.1 · Evaluation only. No content is generated.
       </footer>
     </main>
 

@@ -131,7 +131,7 @@ export function createRule(kind: VoiceRuleKind): VoiceRule {
   };
 }
 
-export const ECONOMIST_DEFAULTS: VoiceRule[] = [
+export const HOUSE_DEFAULTS: VoiceRule[] = [
   createRule("plain_english"),
   createRule("banned_terms"),
   createRule("active_voice"),

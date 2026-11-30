@@ -13,7 +13,7 @@
   --ink-3: #3c3934;
   --rule: #9c9485;
   --rule-strong: #0a0a0a;
-  --economist-red: #e3120b;
+  --pen-red: #e3120b;
   --red-ink: #b50d07;
   --red-wash: rgba(227, 18, 11, 0.08);
   --navy: #0f3b5f;
@@ -64,7 +64,7 @@
     outline-offset: 3px;
   }
   button:focus-visible {
-    outline: 2px solid var(--economist-red);
+    outline: 2px solid var(--pen-red);
     outline-offset: 3px;
   }
 }
@@ -151,7 +151,7 @@
     line-height: 0.85;
     float: left;
     padding: 6px 8px 0 0;
-    color: var(--economist-red);
+    color: var(--pen-red);
     font-weight: 700;
   }
 
@@ -209,7 +209,7 @@
 
   .caret-blink::after {
     content: "▌";
-    color: var(--economist-red);
+    color: var(--pen-red);
     margin-left: 4px;
     animation: caret 1s steps(2, end) infinite;
   }

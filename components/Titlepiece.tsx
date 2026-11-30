@@ -15,7 +15,7 @@ export function Titlepiece({ desk = "Sub-editing desk" }: TitlepieceProps) {
   return (
     <header className="flex flex-col items-start">
       <span className="inline-block bg-econ-red px-4 py-[5px] font-display text-lg font-bold italic tracking-[0.01em] text-white">
-        The Editorial Red Pen
+        Red Pen
       </span>
       <div className="mt-3 w-full border-t border-rule pt-2 font-ui text-xs small-caps text-ink-3">
         <time>LONDON · {dateline}</time>

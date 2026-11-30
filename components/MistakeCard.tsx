@@ -72,7 +72,7 @@ export function MistakeCard({
       className={cn(
         "group relative cursor-pointer border-t border-rule px-5 py-4 transition-colors",
         "last:border-b hover:bg-paper-deep focus:bg-paper-deep focus:outline-none",
-        active && "bg-paper-deep shadow-[inset_3px_0_0_var(--economist-red)]",
+        active && "bg-paper-deep shadow-[inset_3px_0_0_var(--pen-red)]",
         SEVERITY_CARD[mistake.severity],
       )}
     >
