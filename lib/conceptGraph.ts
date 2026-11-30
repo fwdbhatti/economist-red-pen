@@ -1,4 +1,5 @@
-import OpenAI from "openai";
+import Anthropic from "@anthropic-ai/sdk";
+import { callJson, MODEL } from "./claude";
 import type {
   ConceptEdge,
   ConceptGraph,
@@ -9,7 +10,6 @@ import type {
   Mistake,
 } from "./types";
 
-const MODEL = process.env.OPENAI_MODEL ?? "gpt-5.4";
 const MIN_EDGE_CONFIDENCE = 0.4;
 
 const CONCEPTS_SCHEMA = {
@@ -161,33 +161,6 @@ Rules:
 - Aim for 8–24 edges total. Prefer cross-document edges (article ↔ source) and edges that change how the article should read.`;
 }
 
-async function callJson<T>(
-  client: OpenAI,
-  prompt: string,
-  schemaName: string,
-  schema: Record<string, unknown>,
-): Promise<T | null> {
-  const res = await client.responses.create({
-    model: MODEL,
-    input: prompt,
-    text: {
-      format: {
-        type: "json_schema",
-        name: schemaName,
-        schema,
-        strict: true,
-      },
-    },
-  });
-  const raw = res.output_text;
-  if (!raw) return null;
-  try {
-    return JSON.parse(raw) as T;
-  } catch {
-    return null;
-  }
-}
-
 function makeNodeId(docId: string, idx: number): string {
   return `${docId}::c${idx}`;
 }
@@ -211,7 +184,7 @@ export async function buildConceptGraph(params: {
   sources: Array<{ name: string; text: string }>;
   mistakes: Mistake[];
 }): Promise<ConceptGraph> {
-  const client = new OpenAI({ apiKey: params.apiKey });
+  const client = new Anthropic({ apiKey: params.apiKey });
 
   const docs: DocInput[] = [
     {
@@ -232,9 +205,9 @@ export async function buildConceptGraph(params: {
       callJson<{ concepts: RawConcept[] }>(
         client,
         conceptExtractionPrompt(doc, doc.docId === "draft"),
-        "concepts",
-        CONCEPTS_SCHEMA as unknown as Record<string, unknown>,
-      ).then((r) => ({ doc, concepts: r?.concepts ?? [] })),
+        CONCEPTS_SCHEMA,
+        "low",
+      ).then((r) => ({ doc, concepts: r.concepts })),
     ),
   );
 
@@ -299,11 +272,11 @@ export async function buildConceptGraph(params: {
     const rel = await callJson<{ edges: RawEdge[] }>(
       client,
       relationMappingPrompt({ conceptsByDoc, seedContradictions }),
-      "relations",
-      RELATIONS_SCHEMA as unknown as Record<string, unknown>,
+      RELATIONS_SCHEMA,
+      "medium",
     );
     const seen = new Set<string>();
-    edges = (rel?.edges ?? [])
+    edges = rel.edges
       .filter(
         (e) =>
           nodeIds.has(e.from) &&

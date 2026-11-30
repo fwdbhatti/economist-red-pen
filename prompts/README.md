@@ -1,6 +1,6 @@
 # Editable Prompts
 
-Each file in this directory is the **full prompt** (system instructions + inputs + task + output spec) for one of the three parallel evaluation chains that `/api/evaluate` fires at OpenAI.
+Each file in this directory is the **full prompt** (system instructions + inputs + task + output spec) for one of the three parallel evaluation chains that `/api/evaluate` sends to Claude.
 
 | File | Chain | What it audits |
 |---|---|---|
